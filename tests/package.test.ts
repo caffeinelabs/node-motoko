@@ -19,3 +19,20 @@ describe('fetchPackage', () => {
         file.run();
     });
 });
+
+describe('clearPackages', () => {
+    test('removes the packages added with usePackage', () => {
+        mo.write('ClearPackages/lib/Lib.mo', 'module { public let value = 1 }');
+        mo.write(
+            'ClearPackages/Main.mo',
+            'import Lib "mo:clearme/Lib"; module { public let v = Lib.value }',
+        );
+        mo.usePackage('clearme', 'ClearPackages/lib');
+        expect(mo.check('ClearPackages/Main.mo')).toStrictEqual([]);
+
+        mo.clearPackages();
+        expect(
+            mo.check('ClearPackages/Main.mo').map(({ message }) => message),
+        ).toStrictEqual(['package "clearme" not defined']);
+    });
+});

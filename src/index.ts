@@ -221,7 +221,9 @@ export default function wrapMotoko(compiler: Compiler) {
         },
         clearPackages() {
             debug('-packages');
-            invoke('clearPackage', false, []);
+            // `clearPackage ()` takes OCaml unit: called with no argument, it
+            // returns a partial application and clears nothing
+            invoke('clearPackage', false, [0]);
         },
         validatePackage(pkg: Package) {
             validatePackage(pkg);
